@@ -265,10 +265,6 @@ img {
   animation-delay: 120ms;
 }
 
-.ritual-card:nth-child(3) {
-  animation-delay: 220ms;
-}
-
 .hero-grid {
   grid-template-columns: minmax(0, 1.02fr) minmax(300px, 0.98fr);
   align-items: center;
@@ -539,7 +535,7 @@ img {
 
 .ritual-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 

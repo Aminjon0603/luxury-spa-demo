@@ -1,7 +1,6 @@
 import { useState } from "react";
 import heroTreatment from "./assets/hero-treatment.webp.webp";
 import foamTreatment from "./assets/foam-treatment.webp.webp";
-import facialTreatment from "./assets/facial-treatment.webp.webp";
 import bedsRoom from "./assets/beds-room.webp.webp";
 import stairsInterior from "./assets/stairs-interior.webp.webp";
 import windowCorner from "./assets/window-corner.webp.webp";
@@ -25,12 +24,6 @@ const rituals = [
     tag: "Head spa session",
     title: "Relaxation Wash and Massage",
     text: "A warm, calming experience designed to soften tension, improve circulation, and help your whole body settle down.",
-  },
-  {
-    image: facialTreatment,
-    tag: "Add-on care",
-    title: "Facial and Head Comfort",
-    text: "A gentle add-on experience for guests who want a softer, more complete wellness moment during their visit.",
   },
 ];
 
