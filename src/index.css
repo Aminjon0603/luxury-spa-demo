@@ -349,9 +349,11 @@ img {
 
 .hero-visual {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(220px, 0.8fr);
   gap: 16px;
-  align-items: end;
+}
+
+.hero-visual-abstract {
+  grid-template-columns: 1fr;
 }
 
 .hero-frame,
@@ -385,6 +387,82 @@ img {
 .hero-side-stack {
   display: grid;
   gap: 16px;
+}
+
+.hero-composition {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background:
+    radial-gradient(circle at top right, rgba(214, 180, 136, 0.2), transparent 32%),
+    linear-gradient(180deg, rgba(255, 251, 247, 0.92), rgba(245, 234, 221, 0.88));
+  box-shadow: 0 24px 60px rgba(88, 61, 41, 0.14);
+}
+
+.hero-composition-glow {
+  position: absolute;
+  top: -4rem;
+  right: -3rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(183, 133, 77, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+.hero-composition-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.composition-card {
+  display: grid;
+  gap: 8px;
+  min-height: 8.5rem;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(93, 67, 49, 0.08);
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.composition-card strong {
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.composition-card span {
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.composition-card-highlight {
+  grid-column: span 2;
+  padding: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(214, 180, 136, 0.12), transparent 40%),
+    rgba(255, 250, 245, 0.82);
+}
+
+.composition-card-highlight h2 {
+  margin: 2px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.composition-card-highlight p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.7;
 }
 
 .floating-note {
@@ -546,6 +624,10 @@ img {
     transform 220ms ease,
     box-shadow 220ms ease,
     border-color 220ms ease;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top right, rgba(212, 181, 138, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(255, 251, 247, 0.9), rgba(247, 238, 226, 0.88));
 }
 
 .ritual-card:hover,
@@ -556,17 +638,15 @@ img {
   transform: translateY(-4px);
 }
 
-.ritual-card img {
-  aspect-ratio: 1 / 1.06;
-}
-
 .ritual-body {
-  padding: 22px;
+  display: grid;
+  gap: 14px;
+  padding: 28px;
 }
 
 .ritual-body h3,
 .process-card h3 {
-  margin: 12px 0 0;
+  margin: 0;
   font-size: 1.5rem;
   letter-spacing: -0.03em;
 }
@@ -574,7 +654,33 @@ img {
 .ritual-body p,
 .process-card p,
 .review-card p {
-  margin: 12px 0 0;
+  margin: 0;
+}
+
+.ritual-points {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ritual-points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.ritual-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dec49f, #b7854d);
 }
 
 .section-darkband {
@@ -630,23 +736,35 @@ img {
   font-weight: 800;
 }
 
-.gallery-grid {
+.atmosphere-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(240px, 0.92fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-.gallery-large img {
-  min-height: 34rem;
-}
-
-.gallery-stack {
+.atmosphere-card {
   display: grid;
-  gap: 18px;
+  gap: 14px;
+  min-height: 100%;
+  padding: 26px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background:
+    radial-gradient(circle at top right, rgba(212, 181, 138, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(255, 251, 247, 0.88), rgba(246, 237, 225, 0.86));
+  box-shadow: var(--shadow);
 }
 
-.gallery-card img {
-  min-height: 16.4rem;
+.atmosphere-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.atmosphere-card p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.72;
 }
 
 .section-visit {
@@ -882,7 +1000,7 @@ img {
   .visit-grid,
   .faq-layout,
   .cta-panel,
-  .gallery-grid {
+  .atmosphere-grid {
     grid-template-columns: 1fr;
   }
 
@@ -896,10 +1014,6 @@ img {
 
   .hero-main-frame {
     min-height: 32rem;
-  }
-
-  .gallery-large img {
-    min-height: 26rem;
   }
 }
 
@@ -971,9 +1085,8 @@ img {
     min-height: 12rem;
   }
 
-  .gallery-large img,
-  .gallery-card img {
-    min-height: 14rem;
+  .hero-composition-grid {
+    grid-template-columns: 1fr;
   }
 
   .hours-row,

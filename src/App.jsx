@@ -1,9 +1,5 @@
 import { useState } from "react";
-import heroTreatment from "./assets/hero-treatment.webp.webp";
-import foamTreatment from "./assets/foam-treatment.webp.webp";
 import bedsRoom from "./assets/beds-room.webp.webp";
-import stairsInterior from "./assets/stairs-interior.webp.webp";
-import windowCorner from "./assets/window-corner.webp.webp";
 
 const highlights = [
   { value: "5.0", label: "rated by guests" },
@@ -14,16 +10,24 @@ const highlights = [
 
 const rituals = [
   {
-    image: foamTreatment,
     tag: "Signature ritual",
     title: "Scalp Detox Therapy",
     text: "A slow, restorative treatment focused on scalp refresh, deep comfort, and that clean lighter feeling after stress starts to melt away.",
+    points: [
+      "Clean editorial card layout",
+      "Premium service positioning",
+      "Easy to adapt for real offers",
+    ],
   },
   {
-    image: heroTreatment,
     tag: "Head spa session",
     title: "Relaxation Wash and Massage",
     text: "A warm, calming experience designed to soften tension, improve circulation, and help your whole body settle down.",
+    points: [
+      "Clear hierarchy for service details",
+      "Luxury tone without visual clutter",
+      "Works better on mobile than low-res photos",
+    ],
   },
 ];
 
@@ -32,6 +36,21 @@ const comforts = [
   "Scalp refresh with a cleaner healthier feeling",
   "A quieter luxury atmosphere on the Upper East Side",
   "Thoughtful one-on-one care instead of rushed service",
+];
+
+const atmosphereCards = [
+  {
+    title: "Warm luxury direction",
+    text: "The palette, spacing, and typography are designed to make the brand feel calm, elevated, and intentionally premium.",
+  },
+  {
+    title: "Client-trust structure",
+    text: "The page moves cleanly from first impression to services, proof, FAQs, and booking action without visual noise.",
+  },
+  {
+    title: "Better mobile experience",
+    text: "Removing weak images lets the layout stay sharper and more polished on phones, where compression stands out the most.",
+  },
 ];
 
 const process = [
@@ -178,23 +197,34 @@ function App() {
               </div>
             </div>
 
-            <div className="hero-visual">
-              <article className="hero-frame hero-main-frame">
-                <img src={heroTreatment} alt="Luxury spa treatment demo" />
-                <div className="floating-note">
-                  <span className="note-tag">Premium demo section</span>
-                  <h2>Designed to make a wellness brand feel polished at first glance.</h2>
-                  <p>
-                    Hero image, offer card, trust cues, and warm typography work together
-                    to create a stronger first impression.
-                  </p>
-                </div>
-              </article>
+            <div className="hero-visual hero-visual-abstract">
+              <article className="hero-composition">
+                <div className="hero-composition-glow" />
+                <div className="hero-composition-grid">
+                  <div className="composition-card composition-card-highlight">
+                    <span className="note-tag">Premium demo section</span>
+                    <h2>Designed to feel polished before a visitor even starts reading.</h2>
+                    <p>
+                      When the source photos are weak, strong composition and clean hierarchy
+                      sell the brand better than stretched low-resolution images.
+                    </p>
+                  </div>
 
-              <div className="hero-side-stack">
-                <article className="hero-frame hero-small-frame">
-                  <img src={windowCorner} alt="Luxury spa interior demo" />
-                </article>
+                  <div className="composition-card">
+                    <strong>Warm palette</strong>
+                    <span>Luxury without looking cold or generic.</span>
+                  </div>
+
+                  <div className="composition-card">
+                    <strong>Clear CTA flow</strong>
+                    <span>Built to guide users from hero to action.</span>
+                  </div>
+
+                  <div className="composition-card">
+                    <strong>Mobile-first cleanup</strong>
+                    <span>Sharper visual feel with less image compression.</span>
+                  </div>
+                </div>
                 <article className="hero-copy-card">
                   <span className="eyebrow">What this demo shows</span>
                   <ul className="bullet-list">
@@ -203,7 +233,7 @@ function App() {
                     ))}
                   </ul>
                 </article>
-              </div>
+              </article>
             </div>
           </div>
         </section>
@@ -256,11 +286,15 @@ function App() {
             <div className="ritual-grid">
               {rituals.map((item) => (
                 <article className="ritual-card" key={item.title}>
-                  <img src={item.image} alt={item.title} />
                   <div className="ritual-body">
                     <span className="card-tag">{item.tag}</span>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
+                    <ul className="ritual-points">
+                      {item.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
                   </div>
                 </article>
               ))}
@@ -295,21 +329,21 @@ function App() {
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">Inside the visual system</span>
-              <h2>A clean, warm, and welcoming gallery presentation.</h2>
+              <h2>A premium atmosphere without depending on weak image assets.</h2>
+              <p>
+                This section shows how the site can still feel finished and upscale even
+                when we reduce low-resolution photography.
+              </p>
             </div>
 
-            <div className="gallery-grid">
-              <article className="gallery-large">
-                <img src={stairsInterior} alt="Luxury spa interior gallery demo" />
-              </article>
-              <div className="gallery-stack">
-                <article className="gallery-card">
-                  <img src={windowCorner} alt="Luxury spa waiting area demo" />
+            <div className="atmosphere-grid">
+              {atmosphereCards.map((item) => (
+                <article className="atmosphere-card" key={item.title}>
+                  <span className="card-tag">Premium cue</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
                 </article>
-                <article className="gallery-card">
-                  <img src={bedsRoom} alt="Luxury spa service room demo" />
-                </article>
-              </div>
+              ))}
             </div>
           </div>
         </section>
